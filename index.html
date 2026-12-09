@@ -5,17 +5,17 @@
 <style>
 :root{
   --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef1f4; --line:#dde3ea; --ink:#13233a; --muted:#5a6b7d;
-  --c-ctai:#0b6b8f; --c-ctfl:#5b45c4; --c-toeic:#b4520c; --c-gloss:#a3346b;
+  --c-ctai:#0b6b8f; --c-ctfl:#5b45c4; --c-toeic:#b4520c; --c-gloss:#a3346b; --c-pentest:#1b7a43;
   --shadow:0 1px 2px rgba(16,32,52,.06),0 6px 20px rgba(16,32,52,.06);
   --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0e141b; --surface:#151d26; --sunk:#1c2631; --line:#2a3644; --ink:#e6edf3; --muted:#9aabbd;
-  --c-ctai:#4fb3d9; --c-ctfl:#a593ff; --c-toeic:#f0a35c; --c-gloss:#f08cbc; --shadow:none; color-scheme:dark}}
+  --c-ctai:#4fb3d9; --c-ctfl:#a593ff; --c-toeic:#f0a35c; --c-gloss:#f08cbc; --c-pentest:#5fd08c; --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0e141b; --surface:#151d26; --sunk:#1c2631; --line:#2a3644; --ink:#e6edf3; --muted:#9aabbd;
-  --c-ctai:#4fb3d9; --c-ctfl:#a593ff; --c-toeic:#f0a35c; --c-gloss:#f08cbc; --shadow:none; color-scheme:dark}
+  --c-ctai:#4fb3d9; --c-ctfl:#a593ff; --c-toeic:#f0a35c; --c-gloss:#f08cbc; --c-pentest:#5fd08c; --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}
 .wrap{max-width:1040px;margin:0 auto;padding-inline:16px;padding-block:40px 64px;display:flex;flex-direction:column;gap:28px}
@@ -39,7 +39,7 @@ h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.02e
 .prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-top:auto;font-variant-numeric:tabular-nums}
 .bar{flex:1;height:6px;border-radius:999px;background:var(--sunk);overflow:hidden}.bar i{display:block;height:100%;background:var(--c);width:0}
 .go{font-weight:700;color:var(--c);font-size:14px}
-.c-ctai{--c:var(--c-ctai)}.c-ctfl{--c:var(--c-ctfl)}.c-toeic{--c:var(--c-toeic)}.c-gloss{--c:var(--c-gloss)}
+.c-ctai{--c:var(--c-ctai)}.c-ctfl{--c:var(--c-ctfl)}.c-toeic{--c:var(--c-toeic)}.c-gloss{--c:var(--c-gloss)}.c-pentest{--c:var(--c-pentest)}
 footer{color:var(--muted);font-size:13px;max-width:70ch}
 </style>
 </head><body>
@@ -83,6 +83,14 @@ footer{color:var(--muted);font-size:13px;max-width:70ch}
       <div class="prog"><span class="bar"><i id="p-toeic"></i></span><span id="t-toeic">Chưa bắt đầu</span></div>
       <span class="go">Vào học →</span>
     </a>
+    <a class="card c-pentest" href="pentest/index.html">
+      <div class="top"><span class="code">PENTEST</span><span class="tag">Từ tester</span></div>
+      <h2>Lộ trình học kiểm thử xâm nhập</h2>
+      <p>Bản đồ học từ nền tester: 6 giai đoạn, định hướng chứng chỉ và xin việc, cùng thư viện nền tảng học công khai (ưu tiên nguồn tiếng Việt). Có checklist tự đánh giá.</p>
+      <ul class="feat"><li>Lộ trình 6 giai đoạn</li><li>Pháp lý & đạo đức</li><li>Nguồn tiếng Việt</li><li>Chứng chỉ</li><li>Tự đánh giá</li></ul>
+      <div class="prog"><span class="bar"><i id="p-pentest"></i></span><span id="t-pentest">Chưa bắt đầu</span></div>
+      <span class="go">Vào học →</span>
+    </a>
   </div>
   <footer>Nội dung giáo trình, đề mẫu và glossary © International Software Testing Qualifications Board (ISTQB®). Bản dịch tiếng Việt không chính thức, chỉ dùng để tự học.</footer>
 </div>
@@ -95,6 +103,7 @@ footer{color:var(--muted);font-size:13px;max-width:70ch}
   exam('ctfl-v1','ctfl',186);exam('ctai-v1','ctai',132);
   const g=get('gloss-v1');if(g){const k=Object.keys(g.gl&&g.gl.known||{}).length;set('gloss',k/640,`Đã thuộc ${k}/640 thuật ngữ`)}
   const t=get('toeic-v1')||get('ctai-v1');if(t&&t.toeic){const k=Object.keys(t.toeic.known||{}).length;if(k)set('toeic',k/597,`Đã thuộc ${k}/597 từ`)}
+  const pt=get('pentest-v1');if(pt&&pt.done){const d=Object.values(pt.done).filter(Boolean).length;if(d)set('pentest',d/23,`Hoàn thành ${d}/23 mục`)}
 })();
 </script>
 
